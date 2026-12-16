@@ -7,6 +7,7 @@ const modalAuth = document.querySelector('.modal-auth');
 const closeAuth = document.querySelector('.close-auth');
 const logInForm = document.querySelector('#logInForm');
 const loginInput = document.querySelector('#login');
+const passwordInput = document.querySelector('#password');
 const userName = document.querySelector('.user-name');
 
 let login = localStorage.getItem('login');
@@ -14,6 +15,19 @@ let login = localStorage.getItem('login');
 function toggleModalAuth() {
     modalAuth.classList.toggle('is-open');
     loginInput.classList.remove('error');
+    passwordInput.classList.remove('error');
+
+    if (modalAuth.classList.contains('is-open')) {
+        disableScroll();
+    } else {
+        enableScroll();
+    }
+}
+
+function closeOutside(event) {
+    if (event.target === modalAuth) {
+        toggleModalAuth();
+    }
 }
 
 function authorized() {
@@ -30,13 +44,19 @@ function notAuthorized() {
     buttonAuth.addEventListener('click', toggleModalAuth);
     closeAuth.addEventListener('click', toggleModalAuth);
     logInForm.addEventListener('submit', logIn);
+    modalAuth.addEventListener('click', closeOutside);
 }
 
 function logIn(event) {
     event.preventDefault();
 
-    if (loginInput.value.trim() === '') {
-        loginInput.classList.add('error');
+    const isLoginEmpty = loginInput.value.trim() === '';
+    const isPasswordEmpty = passwordInput.value.trim() === '';
+
+    loginInput.classList.toggle('error', isLoginEmpty);
+    passwordInput.classList.toggle('error', isPasswordEmpty);
+
+    if (isLoginEmpty || isPasswordEmpty) {
         return;
     }
 
@@ -46,6 +66,7 @@ function logIn(event) {
     buttonAuth.removeEventListener('click', toggleModalAuth);
     closeAuth.removeEventListener('click', toggleModalAuth);
     logInForm.removeEventListener('submit', logIn);
+    modalAuth.removeEventListener('click', closeOutside);
 
     toggleModalAuth();
     logInForm.reset();
@@ -69,6 +90,10 @@ function logOut() {
 
 loginInput.addEventListener('input', function () {
     loginInput.classList.remove('error');
+});
+
+passwordInput.addEventListener('input', function () {
+    passwordInput.classList.remove('error');
 });
 
 if (login) {

@@ -842,3 +842,10 @@ button {
     border: 1px solid #ff0000;
     outline: none;
 }
+
+.disable-scroll {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
