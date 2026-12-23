@@ -162,10 +162,19 @@ button {
 }
 
 .promo-slider {
+    width: 100%;
+    margin-bottom: 56px;
+    --swiper-theme-color: #302c34;
+    --swiper-navigation-size: 28px;
+}
 
-    width: 600px;
-    height: 300px;
+.promo-slider .swiper-slide {
+    height: auto;
+    margin-bottom: 0;
+}
 
+.promo-slider .swiper-pagination {
+    bottom: 15px;
 }
 
 .promo {
@@ -839,6 +848,28 @@ button {
     }
 }
 .label-auth input.error {
+    border: 1px solid #ff0000;
+    outline: none;
+}
+
+.disable-scroll {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.order-phone {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.input-phone {
+    width: 100%;
+    padding: 8px 12px;
+}
+
+.input-phone.error {
     border: 1px solid #ff0000;
     outline: none;
 }
